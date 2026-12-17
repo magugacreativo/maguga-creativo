@@ -1,0 +1,21 @@
+{
+  "name": "MAGUGA CREATIVO",
+  "description": "A visual identity studio that can receive structured project enquiries.",
+  "version": "0.2",
+  "protocol_status": "discovery_preview_not_a_live_agent_endpoint",
+  "preferred_language": [
+    "es",
+    "en"
+  ],
+  "services": [
+    "logo-design",
+    "visual-identity",
+    "brand-refresh"
+  ],
+  "contact": {
+    "type": "email",
+    "address": "magugacreativo@gmail.com"
+  },
+  "human_approval_required": true,
+  "note": "This file is an informational discovery card. It does not expose a live A2A endpoint or accept automated tasks."
+}

@@ -1,0 +1,33 @@
+{
+  "name": "MAGUGA CREATIVO",
+  "description": "Independent visual identity studio. Human-led creative direction with structured support workflows.",
+  "version": "0.2",
+  "languages": [
+    "es",
+    "en"
+  ],
+  "capabilities": [
+    {
+      "id": "logo-design",
+      "status": "available_for_inquiry"
+    },
+    {
+      "id": "visual-identity",
+      "status": "available_for_inquiry"
+    },
+    {
+      "id": "brand-refresh",
+      "status": "available_for_inquiry"
+    }
+  ],
+  "intake": {
+    "channel": "email",
+    "address": "magugacreativo@gmail.com",
+    "human_approval_required": true
+  },
+  "limitations": [
+    "No automated quotation or booking yet.",
+    "No autonomous design delivery yet.",
+    "All scope, pricing and project acceptance require human review."
+  ]
+}

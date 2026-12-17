@@ -1,0 +1,46 @@
+{
+  "brand": "MAGUGA CREATIVO",
+  "version": "0.2",
+  "languages": [
+    "es",
+    "en"
+  ],
+  "services": [
+    {
+      "id": "visual-identity",
+      "name": {
+        "es": "Identidad visual",
+        "en": "Visual identity"
+      },
+      "description": {
+        "es": "Sistema visual de marca: logotipo, color, tipografía y pautas de aplicación.",
+        "en": "A visual brand system: logo, colour, typography and usage guidelines."
+      }
+    },
+    {
+      "id": "brand-refresh",
+      "name": {
+        "es": "Rediseño de marca",
+        "en": "Brand refresh"
+      },
+      "description": {
+        "es": "Evolución de una identidad existente, preservando su esencia y mejorando su claridad.",
+        "en": "An evolution of an existing identity, preserving its essence while improving clarity."
+      }
+    },
+    {
+      "id": "logo-design",
+      "name": {
+        "es": "Diseño de logotipo",
+        "en": "Logo design"
+      },
+      "description": {
+        "es": "Diseño de una firma visual o símbolo con intención y versatilidad.",
+        "en": "Design of a purposeful and versatile visual signature or symbol."
+      }
+    }
+  ],
+  "contact": {
+    "email": "magugacreativo@gmail.com"
+  }
+}
