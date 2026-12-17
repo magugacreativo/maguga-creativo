@@ -65,6 +65,31 @@
     .contact h2{max-width:700px}
     .contact p{color:var(--muted);max-width:500px}
     footer{padding:26px 0;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+
+    .briefing{background:#151a16;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .briefing-intro{max-width:680px;color:var(--muted);font-size:16px;margin:18px 0 34px}
+    .brief-form{display:grid;gap:28px}
+    .form-block{border:1px solid var(--line);padding:26px;background:rgba(255,255,255,.015)}
+    .form-block h3{margin:0 0 20px;font-size:20px;letter-spacing:-.03em}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .field{display:grid;gap:8px;min-width:0}
+    .field.full{grid-column:1/-1}
+    .field label,.field-label{font-size:12px;letter-spacing:.04em;color:#d9ddd5;font-weight:700}
+    .field input,.field select,.field textarea{width:100%;border:1px solid #465047;border-radius:3px;background:#0e120f;color:var(--ink);padding:13px 14px;font:inherit;font-size:14px;min-width:0}
+    .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--lime);outline-offset:1px}
+    .field textarea{min-height:100px;resize:vertical}
+    .choice-grid{display:flex;flex-wrap:wrap;gap:9px;margin-top:8px}
+    .choice{position:relative}
+    .choice input{position:absolute;opacity:0;pointer-events:none}
+    .choice span{display:inline-flex;align-items:center;gap:8px;border:1px solid #465047;border-radius:99px;padding:9px 13px;color:#c5cbc2;font-size:12px;cursor:pointer;transition:.15s}
+    .choice input:checked+span{background:var(--lime);border-color:var(--lime);color:#11170c}
+    .choice input:focus-visible+span{outline:2px solid var(--lime);outline-offset:3px}
+    .form-note{font-size:12px;color:var(--muted);line-height:1.55;margin:10px 0 0}
+    .form-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+    .form-status{font-size:13px;color:var(--muted);max-width:560px}
+    .privacy-draft{border-left:2px solid var(--orange);padding:12px 15px;background:#201d18;color:#c8c0b4;font-size:12px;line-height:1.55;margin-top:18px}
+    @media(max-width:760px){.form-grid{grid-template-columns:1fr}.form-block{padding:19px}.form-actions{align-items:flex-start;flex-direction:column}}
+
     [data-en]{display:none}
     body.en [data-es]{display:none}
     body.en [data-en]{display:initial}
@@ -84,6 +109,7 @@
       <a href="#servicios"><span data-es>Servicios</span><span data-en>Services</span></a>
       <a href="#metodo"><span data-es>Método</span><span data-en>Method</span></a>
       <a href="#estudio"><span data-es>Estudio</span><span data-en>Studio</span></a>
+      <a href="#briefing"><span data-es>Briefing</span><span data-en>Brief</span></a>
       <a href="#contacto"><span data-es>Contacto</span><span data-en>Contact</span></a>
       <button class="lang" id="lang" type="button" aria-label="Change language">EN / ES</button>
     </nav>
@@ -179,6 +205,85 @@
       <div class="portfolio-note"><span data-es>Próximamente · Casos de identidad visual, exploraciones conceptuales y proyectos seleccionados.</span><span data-en>Coming soon · Visual identity case studies, concept explorations and selected projects.</span></div>
     </section>
 
+
+    <section class="briefing" id="briefing">
+      <div class="wrap">
+        <div class="kicker">04 / <span data-es>Cuéntanos tu proyecto</span><span data-en>Tell us about your project</span></div>
+        <h2 data-es>Empecemos por conocerte.</h2><h2 data-en>Let's start by getting to know you.</h2>
+        <p class="briefing-intro" data-es>No necesitas saber de diseño. Cuéntanos lo esencial, elige lo que más se acerque a tu idea y deja que nosotros te ayudemos a darle forma.</p>
+        <p class="briefing-intro" data-en>You don't need to know about design. Tell us the essentials, choose what feels closest to your idea and let us help shape it.</p>
+
+        <form class="brief-form" id="projectBrief" novalidate>
+          <div class="form-block">
+            <h3><span data-es>01 / Sobre ti y tu negocio</span><span data-en>01 / About you and your business</span></h3>
+            <div class="form-grid">
+              <div class="field"><label for="clientName"><span data-es>Tu nombre *</span><span data-en>Your name *</span></label><input id="clientName" name="clientName" autocomplete="name" required></div>
+              <div class="field"><label for="clientEmail"><span data-es>Correo electrónico *</span><span data-en>Email address *</span></label><input id="clientEmail" name="clientEmail" type="email" autocomplete="email" required></div>
+              <div class="field"><label for="businessName"><span data-es>Nombre del negocio o proyecto *</span><span data-en>Business or project name *</span></label><input id="businessName" name="businessName" required></div>
+              <div class="field"><label for="industry"><span data-es>¿A qué se dedica?</span><span data-en>What does it do?</span></label><select id="industry" name="industry"><option value="">—</option><option data-es="Comercio" data-en="Retail">Comercio</option><option data-es="Alimentación y hostelería" data-en="Food and hospitality">Alimentación y hostelería</option><option data-es="Servicios profesionales" data-en="Professional services">Servicios profesionales</option><option data-es="Salud y bienestar" data-en="Health and wellness">Salud y bienestar</option><option data-es="Tecnología" data-en="Technology">Tecnología</option><option data-es="Moda y belleza" data-en="Fashion and beauty">Moda y belleza</option><option data-es="Cultura y entretenimiento" data-en="Culture and entertainment">Cultura y entretenimiento</option><option data-es="Otro" data-en="Other">Otro</option></select></div>
+              <div class="field"><label for="brandStatus"><span data-es>Situación actual</span><span data-en>Current situation</span></label><select id="brandStatus" name="brandStatus"><option value="">—</option><option data-es="Es un proyecto nuevo" data-en="It's a new project">Es un proyecto nuevo</option><option data-es="Ya tengo un logotipo" data-en="I already have a logo">Ya tengo un logotipo</option><option data-es="Quiero renovar mi marca" data-en="I want to refresh my brand">Quiero renovar mi marca</option><option data-es="Estoy creando una nueva línea de negocio" data-en="I'm creating a new business line">Estoy creando una nueva línea de negocio</option></select></div>
+              <div class="field"><label for="serviceNeed"><span data-es>¿Qué necesitas? *</span><span data-en>What do you need? *</span></label><select id="serviceNeed" name="serviceNeed" required><option value="">—</option><option data-es="Diseñar un logotipo desde cero" data-en="Design a logo from scratch">Diseñar un logotipo desde cero</option><option data-es="Rediseñar mi logotipo actual" data-en="Redesign my current logo">Rediseñar mi logotipo actual</option><option data-es="Crear una identidad visual completa" data-en="Create a complete visual identity">Crear una identidad visual completa</option><option data-es="Actualizar la imagen de mi negocio" data-en="Refresh my business image">Actualizar la imagen de mi negocio</option><option data-es="Necesito orientación" data-en="I need guidance">Necesito orientación</option></select></div>
+            </div>
+          </div>
+
+          <div class="form-block">
+            <h3><span data-es>02 / La personalidad de tu marca</span><span data-en>02 / Your brand's personality</span></h3>
+            <div class="field full">
+              <div class="field-label"><span data-es>¿Qué colores te atraen?</span><span data-en>Which colours appeal to you?</span></div>
+              <div class="choice-grid">
+                <label class="choice"><input type="checkbox" name="colors" value="Cálidos / Warm"><span data-es>Cálidos</span><span data-en>Warm</span></label>
+                <label class="choice"><input type="checkbox" name="colors" value="Fríos / Cool"><span data-es>Fríos</span><span data-en>Cool</span></label>
+                <label class="choice"><input type="checkbox" name="colors" value="Neutros / Neutral"><span data-es>Neutros</span><span data-en>Neutral</span></label>
+                <label class="choice"><input type="checkbox" name="colors" value="Pastel / Pastel"><span data-es>Pastel</span><span data-en>Pastel</span></label>
+                <label class="choice"><input type="checkbox" name="colors" value="Intensos / Bold"><span data-es>Intensos</span><span data-en>Bold</span></label>
+                <label class="choice"><input type="checkbox" name="colors" value="Oscuros / Dark"><span data-es>Oscuros</span><span data-en>Dark</span></label>
+                <label class="choice"><input type="checkbox" name="colors" value="Naturales / Natural"><span data-es>Naturales</span><span data-en>Natural</span></label>
+                <label class="choice"><input type="checkbox" name="colors" value="Sorpréndeme / Surprise me"><span data-es>Sorpréndeme</span><span data-en>Surprise me</span></label>
+              </div>
+            </div>
+            <div class="form-grid" style="margin-top:22px">
+              <div class="field"><label for="visualStyle"><span data-es>¿Qué estilo te identifica?</span><span data-en>Which visual style represents you?</span></label><select id="visualStyle" name="visualStyle"><option value="">—</option><option data-es="Moderno" data-en="Modern">Moderno</option><option data-es="Minimalista" data-en="Minimalist">Minimalista</option><option data-es="Elegante" data-en="Elegant">Elegante</option><option data-es="Clásico" data-en="Classic">Clásico</option><option data-es="Divertido" data-en="Playful">Divertido</option><option data-es="Artístico" data-en="Artistic">Artístico</option><option data-es="Tecnológico" data-en="Technological">Tecnológico</option><option data-es="Natural y orgánico" data-en="Natural and organic">Natural y orgánico</option><option data-es="No lo tengo claro" data-en="I'm not sure">No lo tengo claro</option></select></div>
+              <div class="field"><label for="brandPersona"><span data-es>Si tu marca fuese una persona, ¿cómo sería?</span><span data-en>If your brand were a person, what would it be like?</span></label><select id="brandPersona" name="brandPersona"><option value="">—</option><option data-es="Elegante y cercana" data-en="Elegant and approachable">Elegante y cercana</option><option data-es="Joven y atrevida" data-en="Young and bold">Joven y atrevida</option><option data-es="Seria y profesional" data-en="Serious and professional">Seria y profesional</option><option data-es="Divertida y espontánea" data-en="Fun and spontaneous">Divertida y espontánea</option><option data-es="Creativa y diferente" data-en="Creative and distinctive">Creativa y diferente</option><option data-es="Tranquila y natural" data-en="Calm and natural">Tranquila y natural</option><option data-es="Exclusiva y sofisticada" data-en="Exclusive and sophisticated">Exclusiva y sofisticada</option><option data-es="No lo sé todavía" data-en="I'm not sure yet">No lo sé todavía</option></select></div>
+            </div>
+            <div class="field full" style="margin-top:22px">
+              <div class="field-label"><span data-es>¿Qué te gustaría que sintieran tus clientes? (hasta 3)</span><span data-en>How would you like customers to feel? (up to 3)</span></div>
+              <div class="choice-grid" id="emotionChoices">
+                <label class="choice"><input type="checkbox" name="emotions" value="Confianza / Trust"><span data-es>Confianza</span><span data-en>Trust</span></label>
+                <label class="choice"><input type="checkbox" name="emotions" value="Alegría / Joy"><span data-es>Alegría</span><span data-en>Joy</span></label>
+                <label class="choice"><input type="checkbox" name="emotions" value="Seguridad / Confidence"><span data-es>Seguridad</span><span data-en>Confidence</span></label>
+                <label class="choice"><input type="checkbox" name="emotions" value="Inspiración / Inspiration"><span data-es>Inspiración</span><span data-en>Inspiration</span></label>
+                <label class="choice"><input type="checkbox" name="emotions" value="Exclusividad / Exclusivity"><span data-es>Exclusividad</span><span data-en>Exclusivity</span></label>
+                <label class="choice"><input type="checkbox" name="emotions" value="Cercanía / Connection"><span data-es>Cercanía</span><span data-en>Connection</span></label>
+                <label class="choice"><input type="checkbox" name="emotions" value="Tranquilidad / Calm"><span data-es>Tranquilidad</span><span data-en>Calm</span></label>
+                <label class="choice"><input type="checkbox" name="emotions" value="Curiosidad / Curiosity"><span data-es>Curiosidad</span><span data-en>Curiosity</span></label>
+              </div>
+            </div>
+            <div class="form-grid" style="margin-top:22px">
+              <div class="field"><label for="avoid"><span data-es>¿Qué colores o estilos prefieres evitar?</span><span data-en>Any colours or styles you'd rather avoid?</span></label><textarea id="avoid" name="avoid" rows="3"></textarea></div>
+              <div class="field"><label for="imagination"><span data-es>Cuéntanos cómo imaginas tu marca</span><span data-en>Tell us how you imagine your brand</span></label><textarea id="imagination" name="imagination" rows="3" placeholder=""></textarea></div>
+            </div>
+          </div>
+
+          <div class="form-block">
+            <h3><span data-es>03 / El proyecto</span><span data-en>03 / The project</span></h3>
+            <div class="form-grid">
+              <div class="field"><label for="budget"><span data-es>Presupuesto aproximado</span><span data-en>Approximate budget</span></label><select id="budget" name="budget"><option value="">—</option><option data-es="Menos de 150 €" data-en="Under €150">Menos de 150 €</option><option data-es="150–300 €" data-en="€150–€300">150–300 €</option><option data-es="300–600 €" data-en="€300–€600">300–600 €</option><option data-es="600–1.000 €" data-en="€600–€1,000">600–1.000 €</option><option data-es="Más de 1.000 €" data-en="Over €1,000">Más de 1.000 €</option><option data-es="Prefiero orientación" data-en="I'd like guidance">Prefiero orientación</option></select></div>
+              <div class="field"><label for="deadline"><span data-es>¿Tienes una fecha prevista?</span><span data-en>Do you have a target date?</span></label><input id="deadline" name="deadline" placeholder=""></div>
+              <div class="field full"><label for="uses"><span data-es>¿Dónde utilizarás principalmente tu identidad?</span><span data-en>Where will you mainly use your identity?</span></label><input id="uses" name="uses" placeholder=""><p class="form-note" data-es>Por ejemplo: redes sociales, tienda física, papelería, envases o diferentes soportes.</p><p class="form-note" data-en>For example: social media, physical store, stationery, packaging or multiple applications.</p></div>
+              <div class="field full"><label for="references"><span data-es>¿Tienes alguna referencia o enlace que quieras compartir?</span><span data-en>Any reference or link you'd like to share?</span></label><input id="references" name="references" type="url" placeholder="https://..."></div>
+              <div class="field full"><label for="comments"><span data-es>¿Algo más que debamos saber?</span><span data-en>Anything else we should know?</span></label><textarea id="comments" name="comments" rows="4"></textarea></div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn" type="submit"><span data-es>Preparar solicitud ↗</span><span data-en>Prepare enquiry ↗</span></button>
+            <p class="form-status" id="formStatus" aria-live="polite"><span data-es>Se abrirá tu aplicación de correo con las respuestas preparadas. Podrás revisarlas antes de enviarlas.</span><span data-en>Your email app will open with your answers prepared. You can review them before sending.</span></p>
+          </div>
+          <div class="privacy-draft"><strong><span data-es>Nota importante:</span><span data-en>Important note:</span></strong> <span data-es>Esta versión no guarda ni envía datos automáticamente desde la web. Al pulsar, prepara un correo en tu dispositivo; tú decides si lo envías. No permite adjuntar archivos. Antes de abrir la recepción pública de solicitudes, MAGUGA deberá completar y publicar su información de privacidad.</span><span data-en>This version does not store or automatically send data from the website. It prepares an email on your device; you decide whether to send it. File attachments are not supported. Before publicly accepting enquiries, MAGUGA must complete and publish its privacy information.</span></div>
+        </form>
+      </div>
+    </section>
+
     <section class="contact" id="contacto">
       <div class="wrap contact-inner">
         <div>
@@ -188,7 +293,7 @@
           <p data-en>Tell us what you are building. We will review your project and get back to you about the next step.</p>
           <a class="textlink" href="mailto:magugacreativo@gmail.com">magugacreativo@gmail.com ↗</a>
         </div>
-        <a class="btn" href="mailto:magugacreativo@gmail.com?subject=Proyecto%20de%20marca%20%7C%20MAGUGA"><span data-es>Iniciar conversación</span><span data-en>Start a conversation</span></a>
+        <a class="btn" href="#briefing"><span data-es>Cuéntanos tu proyecto</span><span data-en>Tell us about your project</span></a>
       </div>
     </section>
   </main>
@@ -204,10 +309,53 @@
       const isEn = document.body.classList.contains('en');
       document.documentElement.lang = isEn ? 'en' : 'es';
       localStorage.setItem('maguga-lang', isEn ? 'en' : 'es');
+      document.querySelectorAll('select option[data-es][data-en]').forEach(option => {
+        option.textContent = option.getAttribute(isEn ? 'data-en' : 'data-es');
+      });
     };
     document.querySelectorAll('#lang,#langMobile').forEach(button => button.addEventListener('click', toggle));
-    if (localStorage.getItem('maguga-lang') === 'en') document.body.classList.add('en');
+    if (localStorage.getItem('maguga-lang') === 'en') {
+      document.body.classList.add('en');
+      document.documentElement.lang = 'en';
+      document.querySelectorAll('select option[data-es][data-en]').forEach(option => option.textContent = option.getAttribute('data-en'));
+    }
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    const form = document.getElementById('projectBrief');
+    const status = document.getElementById('formStatus');
+    const emotionInputs = [...document.querySelectorAll('input[name="emotions"]')];
+    emotionInputs.forEach(input => input.addEventListener('change', () => {
+      const checked = emotionInputs.filter(item => item.checked);
+      if (checked.length > 3) {
+        input.checked = false;
+        status.textContent = document.body.classList.contains('en') ? 'Please choose up to three emotions.' : 'Puedes elegir hasta tres emociones.';
+      }
+    }));
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const lang = document.body.classList.contains('en') ? 'en' : 'es';
+      const required = ['clientName','clientEmail','businessName','serviceNeed'];
+      for (const id of required) {
+        const field = document.getElementById(id);
+        if (!field.value.trim() || (id === 'clientEmail' && !field.validity.valid)) {
+          field.focus();
+          status.textContent = lang === 'en' ? 'Please complete the required fields with a valid email.' : 'Completa los campos obligatorios e introduce un correo válido.';
+          return;
+        }
+      }
+      const val = id => document.getElementById(id).value.trim() || '—';
+      const selected = name => [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(x => x.value).join(', ') || '—';
+      const labels = lang === 'en' ? {
+        title:'MAGUGA CREATIVO — Project enquiry', name:'Name', email:'Email', business:'Business / project', industry:'Industry', brand:'Current brand status', service:'Requested service', colors:'Colour preferences', style:'Visual style', persona:'Brand personality', emotions:'Desired feelings', avoid:'What to avoid', imagination:'How I imagine the brand', budget:'Budget', deadline:'Target date', uses:'Main applications', references:'References', comments:'Additional comments', note:'Prepared from the MAGUGA website. Please review before sending.'
+      } : {
+        title:'MAGUGA CREATIVO — Solicitud de proyecto', name:'Nombre', email:'Correo', business:'Negocio / proyecto', industry:'Actividad', brand:'Situación actual de la marca', service:'Servicio solicitado', colors:'Preferencias de color', style:'Estilo visual', persona:'Personalidad de marca', emotions:'Emociones deseadas', avoid:'Qué evitar', imagination:'Cómo imagino la marca', budget:'Presupuesto', deadline:'Fecha prevista', uses:'Aplicaciones principales', references:'Referencias', comments:'Comentarios adicionales', note:'Preparado desde la web de MAGUGA. Revisar antes de enviar.'
+      };
+      const lines = [labels.title,'',`${labels.name}: ${val('clientName')}`,`${labels.email}: ${val('clientEmail')}`,`${labels.business}: ${val('businessName')}`,`${labels.industry}: ${val('industry')}`,`${labels.brand}: ${val('brandStatus')}`,`${labels.service}: ${val('serviceNeed')}`,`${labels.colors}: ${selected('colors')}`,`${labels.style}: ${val('visualStyle')}`,`${labels.persona}: ${val('brandPersona')}`,`${labels.emotions}: ${selected('emotions')}`,`${labels.avoid}: ${val('avoid')}`,`${labels.imagination}: ${val('imagination')}`,`${labels.budget}: ${val('budget')}`,`${labels.deadline}: ${val('deadline')}`,`${labels.uses}: ${val('uses')}`,`${labels.references}: ${val('references')}`,`${labels.comments}: ${val('comments')}`,'',labels.note];
+      const subject = encodeURIComponent(lang === 'en' ? 'New project enquiry | MAGUGA' : 'Nueva solicitud de proyecto | MAGUGA');
+      const body = encodeURIComponent(lines.join('\n'));
+      status.textContent = lang === 'en' ? 'Opening your email app… Review the message and send it when ready.' : 'Abriendo tu aplicación de correo… Revisa el mensaje y envíalo cuando quieras.';
+      window.location.href = `mailto:magugacreativo@gmail.com?subject=${subject}&body=${body}`;
+    });
   </script>
 </body>
 </html>
