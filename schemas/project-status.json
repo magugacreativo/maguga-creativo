@@ -1,0 +1,61 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://maguga-creativo.pages.dev/schemas/project-status.json",
+  "title": "MAGUGA Project Status",
+  "description": "Formato público para comunicar el estado de una solicitud o proyecto.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project_id",
+    "status",
+    "updated_at"
+  ],
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "description": "Identificador único del proyecto."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "received",
+        "under_review",
+        "awaiting_client",
+        "accepted",
+        "in_progress",
+        "awaiting_approval",
+        "completed",
+        "declined",
+        "cancelled"
+      ]
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "public_message": {
+      "type": "string",
+      "description": "Mensaje informativo para el cliente o su agente."
+    },
+    "next_action": {
+      "type": "string",
+      "enum": [
+        "none",
+        "maguga_review",
+        "client_response",
+        "project_start",
+        "design_review",
+        "final_delivery"
+      ]
+    },
+    "estimated_completion": {
+      "type": "string",
+      "format": "date"
+    },
+    "language": {
+      "type": "string",
+      "enum": ["es", "en"]
+    }
+  }
+}
