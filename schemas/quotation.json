@@ -1,0 +1,130 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://maguga-creativo.pages.dev/schemas/quotation.json",
+  "title": "MAGUGA Project Quotation",
+  "description": "Estructura de presupuestos y propuestas económicas de MAGUGA CREATIVO.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "quotation_id",
+    "project_type",
+    "currency",
+    "scope",
+    "total",
+    "status",
+    "approval"
+  ],
+  "properties": {
+    "quotation_id": {
+      "type": "string"
+    },
+    "project_type": {
+      "type": "string",
+      "enum": [
+        "logo-start",
+        "brand-refresh",
+        "brand-signature"
+      ]
+    },
+    "currency": {
+      "type": "string",
+      "default": "EUR"
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "description",
+        "deliverables",
+        "revisions"
+      ],
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "deliverables": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "revisions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "exclusions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "timeline": {
+      "type": "object",
+      "properties": {
+        "estimated_start": {
+          "type": "string",
+          "format": "date"
+        },
+        "estimated_delivery": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "subtotal": {
+      "type": "number",
+      "minimum": 0
+    },
+    "taxes": {
+      "type": "number",
+      "minimum": 0
+    },
+    "total": {
+      "type": "number",
+      "minimum": 0
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "under_review",
+        "approved",
+        "rejected",
+        "expired"
+      ]
+    },
+    "approval": {
+      "type": "object",
+      "required": [
+        "required",
+        "approved"
+      ],
+      "properties": {
+        "required": {
+          "type": "boolean",
+          "const": true
+        },
+        "approved": {
+          "type": "boolean",
+          "default": false
+        },
+        "approved_by": {
+          "type": "string"
+        },
+        "approved_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "conditions": {
+      "type": "string"
+    },
+    "valid_until": {
+      "type": "string",
+      "format": "date"
+    }
+  }
+}
