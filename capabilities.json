@@ -1,7 +1,8 @@
+
 {
   "name": "MAGUGA CREATIVO",
   "description": "Independent visual identity studio. Human-led creative direction with structured support workflows.",
-  "version": "0.2",
+  "version": "0.3",
   "languages": [
     "es",
     "en"
@@ -9,20 +10,41 @@
   "capabilities": [
     {
       "id": "logo-design",
-      "status": "available_for_inquiry"
+      "status": "available_for_inquiry",
+      "briefing_schema": "/schemas/briefing.json"
     },
     {
       "id": "visual-identity",
-      "status": "available_for_inquiry"
+      "status": "available_for_inquiry",
+      "briefing_schema": "/schemas/briefing.json"
     },
     {
       "id": "brand-refresh",
-      "status": "available_for_inquiry"
+      "status": "available_for_inquiry",
+      "briefing_schema": "/schemas/briefing.json"
     }
   ],
+  "workflow": {
+    "stages": [
+      "briefing",
+      "human_review",
+      "quotation",
+      "project_execution",
+      "delivery",
+      "client_approval"
+    ],
+    "schemas": {
+      "briefing": "/schemas/briefing.json",
+      "project_status": "/schemas/project-status.json",
+      "quotation": "/schemas/quotation.json",
+      "delivery": "/schemas/delivery.json"
+    },
+    "human_approval_required": true
+  },
   "intake": {
     "channel": "email",
     "address": "magugacreativo@gmail.com",
+    "automated_submission": false,
     "human_approval_required": true
   },
   "limitations": [
