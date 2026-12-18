@@ -1,0 +1,57 @@
+
+{
+  "profile_version": "0.1",
+  "profile_type": "informational_agent_profile",
+  "identity": {
+    "name": "MAGUGA CREATIVO",
+    "description": {
+      "es": "Estudio independiente de identidad visual. Diseñamos marcas con intención.",
+      "en": "Independent visual identity studio. We design brands with purpose."
+    },
+    "website": "https://maguga-creativo.pages.dev/",
+    "contact": "magugacreativo@gmail.com"
+  },
+  "languages": ["es", "en"],
+  "audience": [
+    "freelancers",
+    "small-businesses",
+    "established-companies"
+  ],
+  "services": [
+    "logo-design",
+    "visual-identity",
+    "brand-refresh"
+  ],
+  "working_model": {
+    "creative_direction": "human_led",
+    "final_approval": "founder",
+    "project_acceptance": "manual",
+    "quotation": "manual",
+    "delivery": "human_supervised"
+  },
+  "intake": {
+    "method": "email",
+    "address": "magugacreativo@gmail.com",
+    "automated_submission": false
+  },
+  "protocols": {
+    "a2a": {
+      "status": "planned",
+      "endpoint": null
+    },
+    "mcp": {
+      "status": "planned",
+      "endpoint": null
+    }
+  },
+  "limitations": [
+    "No autonomous agent endpoint is currently available.",
+    "No automated quotation or booking.",
+    "All projects require human approval."
+  ],
+  "related_resources": {
+    "services": "/services.json",
+    "capabilities": "/capabilities.json",
+    "protocol": "/protocol.md"
+  }
+}
