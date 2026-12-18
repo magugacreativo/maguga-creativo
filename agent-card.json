@@ -1,21 +1,40 @@
+
 {
   "name": "MAGUGA CREATIVO",
-  "description": "A visual identity studio that can receive structured project enquiries.",
-  "version": "0.2",
+  "description": "Independent visual identity studio offering human-led logo design, visual identity and brand refresh services.",
+  "version": "0.3",
+  "card_type": "informational_discovery_card",
   "protocol_status": "discovery_preview_not_a_live_agent_endpoint",
   "preferred_language": [
     "es",
     "en"
   ],
+  "website": "https://maguga-creativo.pages.dev/",
   "services": [
     "logo-design",
     "visual-identity",
     "brand-refresh"
   ],
-  "contact": {
+  "discovery": {
+    "capabilities_url": "/capabilities.json",
+    "workflow_schemas": {
+      "briefing": "/schemas/briefing.json",
+      "project_status": "/schemas/project-status.json",
+      "quotation": "/schemas/quotation.json",
+      "delivery": "/schemas/delivery.json"
+    }
+  },
+  "intake": {
     "type": "email",
-    "address": "magugacreativo@gmail.com"
+    "address": "magugacreativo@gmail.com",
+    "automated_submission": false
   },
   "human_approval_required": true,
-  "note": "This file is an informational discovery card. It does not expose a live A2A endpoint or accept automated tasks."
+  "limitations": [
+    "No live A2A endpoint.",
+    "No automated quotation or booking.",
+    "No autonomous design delivery.",
+    "All project acceptance and pricing require human approval."
+  ],
+  "note": "This is an informational discovery card. External agents may inspect public capabilities and prepare structured enquiries, but cannot execute tasks or access private systems."
 }
