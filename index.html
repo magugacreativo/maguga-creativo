@@ -90,8 +90,8 @@
     .privacy-draft{border-left:2px solid var(--orange);padding:12px 15px;background:#201d18;color:#c8c0b4;font-size:12px;line-height:1.55;margin-top:18px}
     @media(max-width:760px){.form-grid{grid-template-columns:1fr}.form-block{padding:19px}.form-actions{align-items:flex-start;flex-direction:column}}
 
-    [data-en]{display:none}
-    body.en [data-es]{display:none}
+    [data-en]:not(option){display:none}
+body.en [data-es]:not(option){display:none}
     body.en [data-en]{display:initial}
     body.en p[data-en],body.en div[data-en],body.en span[data-en],body.en h2[data-en],body.en h3[data-en]{display:block}
     @media(max-width:760px){
