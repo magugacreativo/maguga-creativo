@@ -1,0 +1,385 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://maguga-creativo.pages.dev/schemas/creative-transfer.json",
+  "title": "MAGUGA Creative Transfer",
+  "description": "Internal handoff document preserving participant statements and separating agent interpretations, research contributions and human review.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "transfer_id",
+    "project_id",
+    "transfer_version",
+    "created_at",
+    "language",
+    "transfer_status",
+    "original_briefing",
+    "account_summary",
+    "research_contribution",
+    "pending_information",
+    "handoff",
+    "integrity",
+    "arturo_review"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "transfer_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "transfer_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "es",
+        "en"
+      ]
+    },
+    "transfer_status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "pending_review",
+        "transferred",
+        "awaiting_clarification"
+      ]
+    },
+    "original_briefing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "document_id",
+        "schema_reference",
+        "received_at",
+        "responses_snapshot"
+      ],
+      "properties": {
+        "document_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "schema_reference": {
+          "type": "string",
+          "const": "/schemas/briefing.json"
+        },
+        "received_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "responses_snapshot": {
+          "type": "object",
+          "description": "Snapshot of the participant's original answers. Preserve wording and meaning; do not overwrite with agent interpretations.",
+          "additionalProperties": true
+        }
+      }
+    },
+    "account_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stated_needs",
+        "stated_preferences",
+        "elements_to_preserve",
+        "elements_to_change",
+        "clarifications",
+        "pending_questions",
+        "interpretations"
+      ],
+      "properties": {
+        "stated_needs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "stated_preferences": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "elements_to_preserve": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "elements_to_change": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "clarifications": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "pending_questions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "interpretations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "description",
+              "basis"
+            ],
+            "properties": {
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "basis": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "research_contribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "research_report_id",
+        "research_report_reference",
+        "main_findings",
+        "brand_strengths",
+        "creative_opportunities",
+        "unknown_preferences",
+        "research_limitations"
+      ],
+      "properties": {
+        "research_report_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "research_report_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "main_findings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "brand_strengths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "creative_opportunities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unknown_preferences": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "research_limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "pending_information": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "question_id",
+          "question",
+          "reason",
+          "responsible_agent",
+          "priority",
+          "status"
+        ],
+        "properties": {
+          "question_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "responsible_agent": {
+            "type": "string",
+            "enum": [
+              "zarzamora",
+              "cereza",
+              "lima",
+              "arturo",
+              "participant"
+            ]
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "answered",
+              "not_applicable"
+            ]
+          }
+        }
+      }
+    },
+    "handoff": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "prepared_by",
+        "assigned_to",
+        "transferred_at",
+        "review_status",
+        "notes"
+      ],
+      "properties": {
+        "prepared_by": {
+          "type": "string",
+          "enum": [
+            "zarzamora",
+            "cereza",
+            "lima",
+            "arturo"
+          ]
+        },
+        "assigned_to": {
+          "type": "string",
+          "enum": [
+            "zarzamora",
+            "cereza",
+            "lima",
+            "arturo"
+          ]
+        },
+        "transferred_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "review_status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "in_review",
+            "completed"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "original_briefing_preserved",
+        "interpretations_separated",
+        "sources_referenced",
+        "missing_information_recorded",
+        "integrity_notes"
+      ],
+      "properties": {
+        "original_briefing_preserved": {
+          "type": "boolean"
+        },
+        "interpretations_separated": {
+          "type": "boolean"
+        },
+        "sources_referenced": {
+          "type": "boolean"
+        },
+        "missing_information_recorded": {
+          "type": "boolean"
+        },
+        "integrity_notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "arturo_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "decision_notes",
+        "reviewed_at"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "request_clarification",
+            "ready_for_creative_direction",
+            "closed"
+          ]
+        },
+        "decision_notes": {
+          "type": "string"
+        },
+        "reviewed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}
