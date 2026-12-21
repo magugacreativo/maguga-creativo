@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://maguga-creativo.pages.dev/schemas/project-record.json",
+  "title": "MAGUGA Project Record",
+  "description": "Master index for a MAGUGA project file. It links project documents and records their identifiers and locations without replacing their contents, duplicating their internal workflow states, or granting approval. Human approval remains mandatory.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "record_id",
+    "project_id",
+    "record_version",
+    "created_at",
+    "updated_at",
+    "project_type",
+    "project_status",
+    "documents",
+    "governance"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.2",
+      "description": "Version of this master-record schema. This is independent from record_version, which identifies revisions to an individual record."
+    },
+    "record_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique identifier for this master record."
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable identifier shared by all project-specific documents that support it."
+    },
+    "record_version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Version of this master record's content, independent from schema_version."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "project_type": {
+      "type": "string",
+      "enum": [
+        "logo-start",
+        "brand-refresh",
+        "brand-signature",
+        "undetermined"
+      ]
+    },
+    "project_status": {
+      "type": "string",
+      "enum": [
+        "preliminary",
+        "under_review",
+        "awaiting_client",
+        "accepted",
+        "in_progress",
+        "awaiting_approval",
+        "completed",
+        "declined",
+        "cancelled",
+        "on_hold"
+      ],
+      "description": "A concise index-level summary only. It must not override or replace the detailed project status recorded in the project-status document when that document exists. If the two appear inconsistent, flag the discrepancy for human review; do not silently change either document."
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "document_type",
+          "document_id",
+          "native_id",
+          "schema_reference",
+          "schema_version",
+          "document_version",
+          "availability"
+        ],
+        "properties": {
+          "document_type": {
+            "type": "string",
+            "enum": [
+              "briefing",
+              "research_report",
+              "creative_transfer",
+              "internal_evaluation",
+              "project_status",
+              "quotation",
+              "delivery"
+            ]
+          },
+          "document_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Stable internal identifier assigned to this document entry in the project record."
+          },
+          "native_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Identifier used inside the referenced document, such as report_id, transfer_id, evaluation_id or quotation_id."
+          },
+          "schema_reference": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Path or URI of the JSON Schema used by the document."
+          },
+          "schema_version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Version of the schema used to validate the document, when declared."
+          },
+          "document_version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Version of the document content. Kept separate from schema_version."
+          },
+          "availability": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "available",
+              "not_applicable"
+            ],
+            "description": "Describes whether the document is present in the project file: pending means expected or planned but not yet available; available means present and locatable; not_applicable means it is not required for this project. Availability is not an approval state: available does not mean reviewed, accepted, or approved."
+          },
+          "document_reference": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Optional relative path or URI locating the document. Do not put private credentials or access tokens here. A location reference does not imply that the document has been reviewed or approved."
+          },
+          "approval_reference": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Optional pointer to the location of a separate human approval record or approval section. It is only a reference; it does not itself grant approval and must not be treated as proof unless the referenced record explicitly documents the decision."
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Index of documents belonging to or considered for this project. Each document keeps its own native identifier and internal status. This index does not approve, reject, or modify any document."
+    },
+    "governance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "human_approval_required",
+        "final_authority",
+        "automatic_decisions_permitted",
+        "governance_notes"
+      ],
+      "properties": {
+        "human_approval_required": {
+          "type": "boolean",
+          "const": true
+        },
+        "final_authority": {
+          "type": "string",
+          "const": "arturo"
+        },
+        "automatic_decisions_permitted": {
+          "type": "boolean",
+          "const": false
+        },
+        "governance_notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Operational safeguards, including that agents may prepare and evaluate information but cannot accept projects, approve quotations, authorize delivery, or override Arturo."
+        }
+      }
+    }
+  }
+}
