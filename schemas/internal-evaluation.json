@@ -1,0 +1,446 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://maguga-creativo.pages.dev/schemas/internal-evaluation.json",
+  "title": "MAGUGA Internal Evaluation",
+  "description": "Internal project assessment prepared by Lima. Provides a reasoned recommendation while preserving human decision authority.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "evaluation_id",
+    "project_id",
+    "evaluation_date",
+    "evaluator",
+    "evaluation_version",
+    "project_type",
+    "source_documents",
+    "criteria",
+    "total_score",
+    "scoring_status",
+    "resources_and_feasibility",
+    "recommendation",
+    "arturo_decision"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "evaluation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evaluation_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "evaluator": {
+      "type": "string",
+      "const": "lima"
+    },
+    "evaluation_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project_type": {
+      "type": "string",
+      "enum": [
+        "logo-start",
+        "brand-refresh",
+        "brand-signature",
+        "undetermined"
+      ]
+    },
+    "source_documents": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "briefing_reference",
+        "research_report_reference",
+        "creative_transfer_reference"
+      ],
+      "properties": {
+        "briefing_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "research_report_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "creative_transfer_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "criteria": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "service_fit",
+        "needs_clarity",
+        "technical_feasibility",
+        "learning_potential",
+        "voluntary_availability"
+      ],
+      "properties": {
+        "service_fit": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "score",
+            "maximum_score",
+            "evidence",
+            "assessment_notes",
+            "assessment_status"
+          ],
+          "properties": {
+            "score": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 25
+            },
+            "maximum_score": {
+              "type": "integer",
+              "const": 25
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assessment_notes": {
+              "type": "string"
+            },
+            "assessment_status": {
+              "type": "string",
+              "enum": [
+                "assessed",
+                "partially_assessed",
+                "not_assessed"
+              ]
+            }
+          }
+        },
+        "needs_clarity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "score",
+            "maximum_score",
+            "evidence",
+            "assessment_notes",
+            "assessment_status"
+          ],
+          "properties": {
+            "score": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 20
+            },
+            "maximum_score": {
+              "type": "integer",
+              "const": 20
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assessment_notes": {
+              "type": "string"
+            },
+            "assessment_status": {
+              "type": "string",
+              "enum": [
+                "assessed",
+                "partially_assessed",
+                "not_assessed"
+              ]
+            }
+          }
+        },
+        "technical_feasibility": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "score",
+            "maximum_score",
+            "evidence",
+            "assessment_notes",
+            "assessment_status"
+          ],
+          "properties": {
+            "score": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 20
+            },
+            "maximum_score": {
+              "type": "integer",
+              "const": 20
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assessment_notes": {
+              "type": "string"
+            },
+            "assessment_status": {
+              "type": "string",
+              "enum": [
+                "assessed",
+                "partially_assessed",
+                "not_assessed"
+              ]
+            }
+          }
+        },
+        "learning_potential": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "score",
+            "maximum_score",
+            "evidence",
+            "assessment_notes",
+            "assessment_status"
+          ],
+          "properties": {
+            "score": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 20
+            },
+            "maximum_score": {
+              "type": "integer",
+              "const": 20
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assessment_notes": {
+              "type": "string"
+            },
+            "assessment_status": {
+              "type": "string",
+              "enum": [
+                "assessed",
+                "partially_assessed",
+                "not_assessed"
+              ]
+            }
+          }
+        },
+        "voluntary_availability": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "score",
+            "maximum_score",
+            "evidence",
+            "assessment_notes",
+            "assessment_status"
+          ],
+          "properties": {
+            "score": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 15
+            },
+            "maximum_score": {
+              "type": "integer",
+              "const": 15
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "assessment_notes": {
+              "type": "string"
+            },
+            "assessment_status": {
+              "type": "string",
+              "enum": [
+                "assessed",
+                "partially_assessed",
+                "not_assessed"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "total_score": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 100
+    },
+    "scoring_status": {
+      "type": "string",
+      "enum": [
+        "complete",
+        "incomplete",
+        "not_started"
+      ]
+    },
+    "resources_and_feasibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "estimated_workload_hours",
+        "required_resources",
+        "technical_complexity",
+        "operational_risks",
+        "legal_or_regulatory_flags",
+        "capacity_compatible",
+        "assessment_notes"
+      ],
+      "properties": {
+        "estimated_workload_hours": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "required_resources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "technical_complexity": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "undetermined"
+          ]
+        },
+        "operational_risks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "legal_or_regulatory_flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "capacity_compatible": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "assessment_notes": {
+          "type": "string"
+        }
+      }
+    },
+    "recommendation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "result",
+        "rationale",
+        "conditions_to_advance"
+      ],
+      "properties": {
+        "result": {
+          "type": "string",
+          "enum": [
+            "priority_candidate",
+            "alternative_candidate",
+            "request_more_information",
+            "not_recommended",
+            "pending_evaluation"
+          ]
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "conditions_to_advance": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "arturo_decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "decision_notes",
+        "decided_at"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "accept_for_pilot_review",
+            "request_clarification",
+            "decline",
+            "defer"
+          ]
+        },
+        "decision_notes": {
+          "type": "string"
+        },
+        "decided_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}
